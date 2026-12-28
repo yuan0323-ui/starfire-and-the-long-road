@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="《星火与远行》——一部原创奇幻视觉小说。第一章《相遇与启程》现已开放。">
+  <title>星火与远行</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/battle.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="app" class="app" data-screen="boot">
+    <section id="titleScreen" class="screen title-screen" aria-label="《星火与远行》标题画面" hidden></section>
+
+    <section id="gameScreen" class="screen game-screen" aria-label="游戏画面" data-mode="boot" hidden>
+      <div class="bg-stack" aria-hidden="true">
+        <div class="bg-layer" id="bgA"></div>
+        <div class="bg-layer" id="bgB"></div>
+        <div class="bg-shade"></div>
+        <div class="bg-grain"></div>
+      </div>
+
+      <header class="topbar" id="topbar">
+        <div class="topbar__brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 2.9l2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.9z"/>
+            </svg>
+          </span>
+          <div class="topbar__titles">
+            <span class="topbar__chapter" id="topbarChapter">星火与远行</span>
+            <span class="topbar__scene" id="topbarScene"></span>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <span class="autosave-chip" id="autosaveChip" hidden>
+            <span class="autosave-chip__dot" aria-hidden="true"></span>
+            <span class="autosave-chip__text">已自动保存</span>
+          </span>
+          <button class="topbar-menu" id="menuBtn" type="button" aria-label="打开旅途手册">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+            </svg>
+            <span>菜单</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="vn-main" id="vnMain">
+        <div class="vn-stage" id="vnStage">
+          <div class="cast" id="cast" aria-hidden="true"></div>
+          <div class="choice-layer" id="choiceLayer" hidden></div>
+          <div class="explore-layer" id="exploreLayer" hidden></div>
+          <div class="card-layer" id="cardLayer" hidden></div>
+        </div>
+        <div class="dialogue-dock" id="dialogueDock" hidden></div>
+      </main>
+
+      <div class="battle-layer" id="battleLayer" hidden></div>
+      <div class="ending-layer" id="endingLayer" hidden></div>
+    </section>
+
+    <div id="modalRoot" class="modal-root"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+    <div id="transitionLayer" class="transition-layer" aria-hidden="true"></div>
+  </div>
+
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-screen__inner">
+      <span class="boot-screen__star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M12 2.9l2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.9z"/>
+        </svg>
+      </span>
+      <p class="boot-screen__kicker">A STORY OF STARFIRE</p>
+      <h1>星火与远行</h1>
+      <p class="boot-screen__loading">正在点亮星火<span class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">《星火与远行》需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script src="assets/manifest.js"></script>
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/data/skills.js"></script>
+  <script src="js/data/enemies.js"></script>
+  <script src="js/data/chapters.js"></script>
+  <script src="js/data/chapters/chapter1.js"></script>
+  <script src="js/core/assets.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/save-system.js"></script>
+  <script src="js/core/battle-core.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/core-ui.js"></script>
+  <script src="js/ui/title.js"></script>
+  <script src="js/ui/game-ui.js"></script>
+  <script src="js/ui/menu.js"></script>
+  <script src="js/ui/battle.js"></script>
+  <script src="js/core/game.js"></script>
+  <script src="js/core/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+/* ============================================================
+   手机、平板、横屏与矮屏适配
+   ============================================================ */
+
+@media (max-width: 1080px) {
+  .title-frame {
+    gap: 34px;
+    padding-left: calc(clamp(24px, 5vw, 64px) + var(--safe-left));
+    padding-right: calc(clamp(24px, 5vw, 64px) + var(--safe-right));
+  }
+
+  .title-menu {
+    width: min(350px, 36vw);
+  }
+
+  .title-logo__name {
+    font-size: clamp(3.2rem, 7.6vw, 6.4rem);
+  }
+
+  .status-hero {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  /* 标题画面改为纵向构图 */
+  .title-screen {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .title-screen__art {
+    position: fixed;
+  }
+
+  .title-screen__shade {
+    position: fixed;
+    background:
+      linear-gradient(180deg, rgba(3, 8, 16, 0.72) 0%, rgba(3, 8, 16, 0.26) 28%, rgba(3, 8, 16, 0.7) 68%, rgba(3, 8, 16, 0.88) 100%);
+  }
+
+  .title-stars {
+    position: fixed;
+  }
+
+  .title-frame {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(18px, 3.4vh, 30px);
+    height: auto;
+    min-height: 100%;
+    padding:
+      calc(clamp(60px, 9vh, 96px) + var(--safe-top))
+      calc(clamp(20px, 5vw, 48px) + var(--safe-right))
+      calc(clamp(64px, 9vh, 96px) + var(--safe-bottom))
+      calc(clamp(20px, 5vw, 48px) + var(--safe-left));
+  }
+
+  .title-copy {
+    flex: 0 0 auto;
+    max-width: 680px;
+    text-align: center;
+  }
+
+  .title-copy__kicker {
+    justify-content: center;
+  }
+
+  .title-copy__kicker::before {
+    display: none;
+  }
+
+  .title-logo__star {
+    margin-bottom: 2px;
+  }
+
+  .title-logo__name {
+    justify-content: center;
+    font-size: clamp(3.15rem, 10vw, 5.4rem);
+  }
+
+  .title-logo__latin {
+    margin-top: 10px;
+    letter-spacing: 0.28em;
+  }
+
+  .title-copy__tagline {
+    margin-top: 14px;
+  }
+
+  .title-copy__themes {
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .title-menu {
+    width: min(430px, 100%);
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .title-menu__btn {
+    min-height: 54px;
+  }
+
+  .title-footer {
+    display: none;
+  }
+
+  /* 菜单 */
+  .status-hero {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hotspot-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --topbar-h: 52px;
+  }
+
+  .modal-layer {
+    align-items: flex-end;
+    padding: calc(8px + var(--safe-top)) 8px 0;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - 8px - var(--safe-top));
+    border-radius: 22px 22px 0 0;
+    transform: translateY(30px) scale(0.995);
+  }
+
+  .modal-layer.is-open .modal-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .confirm-layer {
+    align-items: center;
+    padding: calc(14px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+  }
+
+  .confirm-card {
+    width: min(430px, 100%);
+    border-radius: 22px;
+  }
+
+  .modal-head {
+    padding: 16px 16px 12px;
+  }
+
+  .modal-body {
+    padding: 14px 16px calc(18px + var(--safe-bottom));
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pause-modal .modal-body {
+    padding-bottom: calc(10px + var(--safe-bottom));
+  }
+
+  .pause-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .pause-tab {
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  /* 顶栏 */
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar__chapter {
+    font-size: 0.58rem;
+  }
+
+  .topbar__scene {
+    font-size: 0.84rem;
+  }
+
+  .topbar-menu {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .topbar-menu > span {
+    display: none;
+  }
+
+  .autosave-chip {
+    min-height: 28px;
+    padding: 5px 9px;
+  }
+
+  .autosave-chip__text {
+    display: none;
+  }
+
+  .autosave-chip__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  /* 立绘 */
+  .portrait {
+    width: 56vw;
+    height: 101%;
+    bottom: -2%;
+  }
+
+  .portrait.pos-left {
+    left: -15%;
+  }
+
+  .portrait.pos-right {
+    right: -15%;
+  }
+
+  .portrait.pos-center-left {
+    left: 26%;
+  }
+
+  .portrait.pos-center-right {
+    left: 74%;
+  }
+
+  .portrait.pos-far-left {
+    left: -24%;
+  }
+
+  .portrait.pos-far-right {
+    right: -24%;
+  }
+
+  /* 对话 */
+  .dialogue-dock {
+    padding:
+      4px
+      calc(10px + var(--safe-right))
+      calc(10px + var(--safe-bottom))
+      calc(10px + var(--safe-left));
+  }
+
+  .dialogue-box {
+    min-height: 138px;
+    padding: 24px 16px 11px;
+    border-radius: 18px;
+  }
+
+  .dialogue-box::after {
+    display: none;
+  }
+
+  .nameplate {
+    top: -15px;
+    left: 14px;
+    min-height: 31px;
+    padding: 5px 13px 5px 9px;
+  }
+
+  .nameplate__name {
+    font-size: 0.9rem;
+  }
+
+  .dialogue-text-area {
+    margin-left: 0;
+    min-height: 3.2em;
+  }
+
+  .dialogue-text {
+    font-size: 0.98rem;
+    line-height: 1.78;
+  }
+
+  .dialogue-foot {
+    margin-top: 4px;
+    font-size: 0.64rem;
+  }
+
+  /* 选择、探索在手机上以顶部对齐，避免弹层比视口高时内容被截掉 */
+  .choice-layer,
+  .explore-layer {
+    align-items: flex-start;
+    padding: 10px 10px 14px;
+  }
+
+  .choice-panel,
+  .explore-panel {
+    margin: 0 auto;
+    border-radius: 22px;
+  }
+
+  .choice-panel {
+    padding: 20px 16px;
+  }
+
+  .choice-prompt {
+    margin: 8px 0 16px;
+    font-size: 1.1rem;
+  }
+
+  .choice-btn {
+    min-height: 58px;
+    padding: 10px 12px;
+  }
+
+  .choice-btn__number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.78rem;
+  }
+
+  .choice-footnote {
+    margin-top: 14px;
+    font-size: 0.68rem;
+  }
+
+  .explore-panel {
+    padding: 20px 14px;
+  }
+
+  .explore-head h2 {
+    font-size: 1.42rem;
+  }
+
+  .explore-description {
+    font-size: 0.8rem;
+  }
+
+  .explore-grid {
+    gap: 9px;
+  }
+
+  .hotspot-card {
+    min-height: 151px;
+    padding: 14px;
+  }
+
+  .explore-complete {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .explore-complete .btn {
+    width: 100%;
+  }
+
+  .explore-hint {
+    font-size: 0.7rem;
+  }
+
+  /* 章节卡 */
+  .chapter-card {
+    padding: 24px 8px;
+  }
+
+  .chapter-card__title {
+    font-size: clamp(2.5rem, 12vw, 4.2rem);
+    letter-spacing: 0.08em;
+    text-indent: 0.08em;
+  }
+
+  .chapter-card__subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* 章末 */
+  .ending-layer {
+    align-items: flex-start;
+    padding:
+      calc(18px + var(--safe-top))
+      calc(10px + var(--safe-right))
+      calc(18px + var(--safe-bottom))
+      calc(10px + var(--safe-left));
+  }
+
+  .ending-card {
+    margin: 0 auto;
+    padding: 24px 16px;
+    border-radius: 22px;
+  }
+
+  .ending-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ending-card__title {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+  }
+
+  /* 状态页 */
+  .status-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .status-portrait {
+    min-height: 178px;
+    max-height: 196px;
+    border-radius: 14px;
+  }
+
+  .status-portrait img {
+    max-height: 208px;
+  }
+
+  .status-main {
+    padding: 2px 3px 4px;
+  }
+
+  .status-name-line h3 {
+    font-size: 1.55rem;
+  }
+
+  .status-role {
+    margin-bottom: 10px;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-intro h3 {
+    font-size: 1.3rem;
+  }
+
+  /* 背包：按钮换到下一行 */
+  .item-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .item-row > .btn {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  /* 装备 */
+  .equip-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equip-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .equip-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .equip-row > .btn,
+  .equip-row > .equip-state {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  /* 设置 */
+  .settings-section {
+    padding: 14px;
+  }
+
+  .setting-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .setting-row--range {
+    align-items: flex-start;
+  }
+
+  .range-wrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .segment-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+  }
+
+  /* 章节与存档 */
+  .chapter-entry {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .chapter-entry__number {
+    width: 38px;
+    height: 38px;
+  }
+
+  .save-slot {
+    padding: 12px;
+  }
+
+  .save-slot__actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  .title-logo__name {
+    font-size: clamp(2.75rem, 12.4vw, 4.4rem);
+    letter-spacing: 0.04em;
+  }
+
+  .title-logo__latin {
+    font-size: 0.48rem;
+    letter-spacing: 0.22em;
+  }
+
+  .title-copy__tagline {
+    font-size: 0.9rem;
+  }
+
+  .title-copy__themes span {
+    font-size: 0.64rem;
+    padding: 4px 9px;
+  }
+
+  .title-menu {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .title-menu__btn {
+    min-height: 52px;
+    padding: 9px 10px;
+    gap: 10px;
+  }
+
+  .title-menu__label {
+    font-size: 0.98rem;
+  }
+
+  .title-menu__meta {
+    font-size: 0.64rem;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .topbar__chapter {
+    max-width: 48vw;
+  }
+
+  .topbar__scene {
+    max-width: 52vw;
+  }
+
+  .portrait {
+    width: 61vw;
+  }
+
+  .portrait.pos-left {
+    left: -20%;
+  }
+
+  .portrait.pos-right {
+    right: -20%;
+  }
+
+  .portrait.pos-center-left {
+    left: 23%;
+  }
+
+  .portrait.pos-center-right {
+    left: 77%;
+  }
+
+  .dialogue-box {
+    min-height: 146px;
+  }
+
+  .dialogue-text {
+    font-size: 0.95rem;
+    line-height: 1.76;
+  }
+
+  .explore-panel {
+    border-radius: 18px;
+  }
+
+  .explore-head h2 {
+    font-size: 1.3rem;
+  }
+
+  .explore-subtitle {
+    font-size: 0.84rem;
+  }
+
+  .hotspot-card__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-head h2 {
+    font-size: 1.28rem;
+  }
+
+  .modal-panel {
+    border-radius: 18px 18px 0 0;
+  }
+
+  .status-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .status-value {
+    padding: 8px 7px;
+  }
+
+  .status-value strong {
+    font-size: 0.82rem;
+  }
+
+  .equip-summary__cell strong {
+    font-size: 0.82rem;
+  }
+
+  .pause-tab .icon {
+    display: none;
+  }
+
+  .pause-tab {
+    padding: 7px 9px;
+    font-size: 0.74rem;
+  }
+
+  .skill-card {
+    padding: 12px;
+  }
+
+  .confirm-card {
+    padding: 22px 18px 18px;
+  }
+
+  .confirm-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .ending-card__actions,
+  .ending-actions {
+    flex-direction: column;
+  }
+
+  .ending-actions .btn {
+    width: 100%;
+  }
+
+  .ending-card__quote {
+    font-size: 0.82rem;
+  }
+
+  .chapter-card__button {
+    width: 100%;
+  }
+}
+
+/* 扁平手机/矮窗口的通用压缩 */
+
+@media (max-height: 680px) {
+  .dialogue-box {
+    min-height: 124px;
+    padding-top: 22px;
+    padding-bottom: 10px;
+  }
+
+  .dialogue-text {
+    line-height: 1.7;
+  }
+
+  .topbar {
+    min-height: calc(48px + var(--safe-top));
+    padding-top: calc(5px + var(--safe-top));
+  }
+
+  .vn-main {
+    padding-top: calc(48px + var(--safe-top));
+  }
+
+  .title-logo__name {
+    font-size: clamp(2.7rem, 7vw, 5.4rem);
+  }
+
+  .title-copy__tagline {
+    margin-top: 12px;
+  }
+
+  .title-menu__btn {
+    min-height: 50px;
+  }
+}
+
+/* 手机横屏 */
+
+@media (max-height: 560px) and (orientation: landscape) and (min-width: 700px) {
+  .title-screen {
+    overflow-y: auto;
+  }
+
+  .title-screen__art,
+  .title-screen__shade,
+  .title-stars {
+    position: fixed;
+  }
+
+  .title-screen__shade {
+    background:
+      linear-gradient(90deg, rgba(3, 8, 16, 0.88) 0%, rgba(3, 8, 16, 0.5) 50%, rgba(3, 8, 16, 0.46) 100%),
+      linear-gradient(180deg, rgba(3, 8, 16, 0.35), rgba(3, 8, 16, 0.68));
+  }
+
+  .title-frame {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 100%;
+    gap: 24px;
+    padding:
+      calc(46px + var(--safe-top))
+      calc(34px + var(--safe-right))
+      calc(46px + var(--safe-bottom))
+      calc(34px + var(--safe-left));
+  }
+
+  .title-copy {
+    text-align: left;
+    max-width: 55%;
+  }
+
+  .title-copy__kicker {
+    display: none;
+  }
+
+  .title-copy__kicker::before {
+    display: block;
+  }
+
+  .title-logo__name {
+    justify-content: flex-start;
+    font-size: clamp(2.6rem, 6.6vw, 4.2rem);
+  }
+
+  .title-logo__star {
+    width: 26px;
+    height: 26px;
+  }
+
+  .title-logo__latin {
+    margin-top: 7px;
+    font-size: 0.44rem;
+    letter-spacing: 0.2em;
+  }
+
+  .title-copy__tagline {
+    margin-top: 8px;
+    font-size: 0.8rem;
+  }
+
+  .title-copy__themes {
+    display: none;
+  }
+
+  .title-menu {
+    width: min(300px, 40vw);
+    gap: 6px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .title-menu__btn {
+    min-height: 44px;
+    padding: 6px 8px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .title-menu__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .title-menu__label {
+    font-size: 0.86rem;
+  }
+
+  .title-menu__meta {
+    display: none;
+  }
+
+  .title-footer {
+    display: none;
+  }
+
+  .portrait {
+    width: 32vw;
+    bottom: -5%;
+  }
+
+  .portrait.pos-left {
+    left: 1%;
+  }
+
+  .portrait.pos-right {
+    right: 1%;
+  }
+
+  .dialogue-dock {
+    padding: 2px 16px 8px;
+  }
+
+  .dialogue-box {
+    min-height: 96px;
+    padding: 17px 22px 8px;
+    border-radius: 15px;
+  }
+
+  .dialogue-text {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .nameplate {
+    top: -13px;
+    min-height: 27px;
+    padding: 3px 11px 3px 8px;
+  }
+
+  .nameplate__name {
+    font-size: 0.82rem;
+  }
+
+  .dialogue-foot {
+    margin-top: 2px;
+  }
+}
+
+/* 矮屏战斗 */
+
+@media (max-height: 620px) {
+  .battle-shell {
+    gap: 6px;
+    padding-top: calc(6px + var(--safe-top));
+    padding-bottom: calc(7px + var(--safe-bottom));
+  }
+
+  .battle-enemy-desc {
+    display: none;
+  }
+
+  .battle-enemy-panel {
+    padding: 10px 12px;
+  }
+
+  .battle-enemy-panel h2 {
+    font-size: 1.2rem;
+  }
+
+  .battle-player-portrait {
+    display: none;
+  }
+
+  .battle-log-wrap {
+    min-height: 66px;
+    max-height: 78px;
+    padding: 7px 10px;
+  }
+
+  .battle-action {
+    min-height: 56px;
+  }
+
+  .battle-actions {
+    gap: 7px;
+  }
+
+  .battle-action__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .battle-action__text small {
+    display: none;
+  }
+}
+
+/* 手机竖屏战斗布局 */
+
+@media (max-width: 760px) {
+  .battle-shell {
+    padding:
+      calc(8px + var(--safe-top))
+      calc(10px + var(--safe-right))
+      calc(10px + var(--safe-bottom))
+      calc(10px + var(--safe-left));
+    gap: 8px;
+  }
+
+  .battle-header {
+    min-height: 34px;
+  }
+
+  .battle-header__tag {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+
+  .battle-header__place {
+    font-size: 0.66rem;
+  }
+
+  .battle-turn {
+    padding: 4px 10px;
+    font-size: 0.64rem;
+  }
+
+  .battle-arena {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(112px, 1fr) auto auto;
+    grid-template-areas:
+      "enemy"
+      "sprite"
+      "player"
+      "log";
+    gap: 7px;
+    overflow-y: auto;
+    padding-right: 1px;
+  }
+
+  .battle-enemy-panel {
+    padding: 10px 12px;
+    border-radius: 15px;
+  }
+
+  .battle-enemy-panel h2 {
+    display: inline;
+    margin: 0 0 0 6px;
+    font-size: 1.1rem;
+  }
+
+  .battle-enemy-panel .eyebrow {
+    display: inline;
+  }
+
+  .battle-enemy-desc {
+    display: none;
+  }
+
+  .battle-enemy-panel .battle-bar {
+    margin-top: 6px;
+  }
+
+  .battle-enemy-tags {
+    margin-top: 6px;
+    min-height: 18px;
+  }
+
+  .battle-enemy-sprite {
+    min-height: 112px;
+    height: 100%;
+    width: 100%;
+  }
+
+  .battle-enemy-sprite img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .battle-player-card {
+    padding: 9px 10px;
+    border-radius: 15px;
+    gap: 9px;
+  }
+
+  .battle-player-portrait {
+    width: 48px;
+    height: 61px;
+  }
+
+  .battle-player-name {
+    margin-bottom: 4px;
+  }
+
+  .battle-player-name h3 {
+    font-size: 1rem;
+  }
+
+  .battle-player-bars {
+    gap: 6px 9px;
+  }
+
+  .battle-bar__head {
+    font-size: 0.62rem;
+  }
+
+  .battle-bar__track {
+    height: 7px;
+  }
+
+  .battle-player-stats {
+    margin-top: 6px;
+    font-size: 0.63rem;
+  }
+
+  .battle-log-wrap {
+    min-height: 58px;
+    max-height: 78px;
+    padding: 7px 10px;
+    border-radius: 13px;
+  }
+
+  .battle-log {
+    font-size: 0.69rem;
+    line-height: 1.55;
+  }
+
+  .battle-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .battle-action {
+    min-height: 50px;
+    justify-content: flex-start;
+    padding: 7px 10px;
+    gap: 8px;
+    border-radius: 13px;
+  }
+
+  .battle-action__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .battle-action__text strong {
+    font-size: 0.92rem;
+  }
+
+  .battle-action__text small {
+    font-size: 0.58rem;
+  }
+
+  .battle-submenu {
+    padding: 8px;
+  }
+
+  .battle-submenu-panel {
+    max-height: 72dvh;
+    border-radius: 20px 20px 14px 14px;
+    padding: 14px 12px 12px;
+  }
+
+  .battle-result {
+    padding: 10px;
+  }
+
+  .battle-result__card {
+    border-radius: 22px;
+    padding: 22px 16px;
+  }
+
+  .battle-option {
+    min-height: 56px;
+    padding: 8px 10px;
+  }
+
+  .battle-option__main small {
+    font-size: 0.67rem;
+  }
+
+  .tutorial-list li {
+    padding: 8px 10px;
+  }
+
+  .tutorial-panel__button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .title-menu__meta {
+    display: none;
+  }
+
+  .title-menu__btn {
+    min-height: 46px;
+  }
+
+  .title-logo__name {
+    font-size: clamp(2.55rem, 13vw, 3.4rem);
+  }
+
+  .pause-tab {
+    flex: 0 0 auto;
+  }
+
+  .status-values {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-player-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-log-wrap {
+    max-height: 58px;
+  }
+}
+
+/* ============================================================
+   V1.1 人物素材接入：单发言者布局
+   手机竖屏：上半身近景居中，下半身延伸到对话框后面
+   电脑与横屏：人物完整站在左侧，对话框在下方，互不覆盖
+   ============================================================ */
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .game-screen[data-mode="dialogue"] .vn-stage {
+    overflow: visible;
+  }
+
+  .portrait.portrait--single {
+    top: auto;
+    bottom: -80px;
+    left: 50%;
+    right: auto;
+    width: 120vw;
+    height: calc(90.9vw + 80px);
+    max-height: calc(100% + 80px);
+    transform: translateX(-50%);
+    justify-content: center;
+  }
+
+  .portrait.portrait--single .portrait__image {
+    object-fit: cover;
+    object-position: center top;
+  }
+}
